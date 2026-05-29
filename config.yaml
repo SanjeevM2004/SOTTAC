@@ -1,0 +1,95 @@
+# config.yaml
+
+#Environment
+environment: 
+  name: "Humanoid-v5"
+  max_episode_steps: 100
+  reward_per_step: 1
+  action_space: "continuous"
+  #action_space: "discrete"
+
+# Optimizers
+optimizer:
+  method: "Policy Hessian"
+  #method: "Natural GA"
+  #method: "Vanilla GA"
+  #method: "GN1-A1"
+  #method: "GN1"
+  #method: "GN2"
+
+  discrete:
+    Vanilla GA: 
+      lr: 0.05
+      negative_returns: True
+
+    Natural GA: 
+      lr: 0.05
+      cg_iters: 30
+      damping: 0.05
+      negative_returns: True
+
+    GN1: 
+      lr: 0.05
+      cg_iters: 30
+      damping: 0.1
+      negative_returns: True
+
+    GN2:
+      lr: 0.05
+      cg_iters: 30
+      damping: 0.001
+      negative_returns: True
+
+    Policy Hessian: 
+      lr: 0.05
+      cg_iters: 30
+      damping: 0.001
+      negative_returns: True
+
+    Critic:
+      lr: 0.01
+      iterations: 10
+
+  continuous:
+    Vanilla GA: 
+      lr: 0.01
+      negative_returns: True
+
+
+    Natural GA: 
+      lr: 0.03
+      cg_iters: 30
+      damping: 0.001
+      negative_returns: True
+
+    GN1: 
+      lr: 0.05
+      cg_iters: 30
+      damping: 0.1
+      negative_returns: True
+
+    Policy Hessian:
+      lr: 0.05
+      negative_returns: True
+
+    GN2:
+      lr: 0.05
+      cg_iters: 30
+      damping: 0.1
+    
+    Critic:
+      lr: 0.01
+      iterations: 10
+
+training:
+  episodes: 10000
+  gamma: 0.99
+  batch_size: 128
+  #model: "LinearSoftmax"
+  #model: "GaussianPolicyNetwork"
+  model: "LinearGaussian"
+  #model: "PolicyNetwork"
+  plotting:
+    window_size: 10
+    plotname: "model_performance_sottac"
+    load_existing: True
